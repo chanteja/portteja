@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHANDRA TEJA SAI // DIAMOND KINETIC SPATIAL PORTFOLIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,800;1,400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Custom Quantum Reticle Cursor & Ambient Spotlight -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="spotlight-glow"></div>
+
+  <!-- Interactive 3D Neural Particle & Diamond Lattice Canvas -->
+  <canvas id="neural-canvas"></canvas>
+
+  <!-- Full-Viewport Rotating Diamond Energy Vortex Frame -->
+  <div class="diamond-vortex-stage" aria-hidden="true">
+    <div class="vortex-diamond d-outer" id="vortex-outer"></div>
+    <div class="vortex-diamond d-mid" id="vortex-mid"></div>
+    <div class="vortex-diamond d-inner" id="vortex-inner"></div>
+  </div>
+
+  <!-- Boot Sequence Overlay -->
+  <div id="boot-screen">
+    <div class="boot-box">
+      <div class="boot-header">
+        <span class="pulse-dot"></span>
+        <span>CTS-OS v2027.8 // DIAMOND SPATIAL ENGINE</span>
+      </div>
+      <div id="boot-log" class="boot-log"></div>
+      <div class="boot-bar-wrap">
+        <div id="boot-bar" class="boot-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top HUD Telemetry Bar -->
+  <header class="hud-header">
+    <div class="hud-brand">
+      <span class="hex-badge">◈ 0x23A81A0609</span>
+      <span class="brand-name">CHANDRA TEJA SAI</span>
+    </div>
+
+    <nav class="hud-nav">
+      <a href="#hero" class="nav-link active" data-section="hero">[01] NEXUS</a>
+      <a href="#projects" class="nav-link" data-section="projects">[02] SYSTEMS</a>
+      <a href="#stack" class="nav-link" data-section="stack">[03] MATRIX</a>
+      <a href="#credentials" class="nav-link" data-section="credentials">[04] CERTS</a>
+      <a href="#dossier" class="nav-link" data-section="dossier">[05] BIO-DATA</a>
+    </nav>
+
+    <div class="hud-controls">
+      <button id="theme-toggle" class="hud-btn" title="Switch Reality Spectrum">
+        <span class="btn-icon">◈</span> <span id="theme-label">QUANTUM TEAL</span>
+      </button>
+      <button id="terminal-toggle" class="hud-btn accent-btn" title="Open Interactive Shell (`)">
+        <span>&gt;_ CLI</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Spatial Diamond Scroll Container -->
+  <main id="app-main">
+    <!-- SECTION 1: HERO / DIAMOND PRISM CORE -->
+    <section id="hero" class="section hero-section diamond-scroll-section">
+      <div class="diamond-prism-shell">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="status-pill">
+              <span class="live-indicator"></span>
+              <span>B.TECH CSE (VII SEM) // SRI VASAVI ENGINEERING COLLEGE</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="block-reveal">ARCHITECTING</span>
+              <span class="gradient-text glitch" data-text="AUTONOMOUS">AUTONOMOUS</span>
+              <span class="block-reveal">INTELLIGENCE.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              I am <strong>Chandra Teja Sai</strong> — Full-Stack AI Engineer, SAP ABAP Cloud Certified Back-End Developer, and Multi-Agent Systems Architect crafting causal AI simulations, enterprise cloud backends, and computer-vision pipelines.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="primary-cta magnetic">
+                <span>EXPLORE DEPLOYED SYSTEMS</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="https://wa.me/917569503305?text=Hi%20Chandra%20Teja%20Sai,%20I%20visited%20your%20portfolio!" target="_blank" rel="noopener" class="whatsapp-cta magnetic">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>WHATSAPP DIRECT</span>
+              </a>
+              <button id="open-cli-hero" class="secondary-cta magnetic">
+                <span>&gt;_ TERMINAL</span>
+              </button>
+            </div>
+
+            <!-- Diamond Facet Highlight Badges (No Percentage!) -->
+            <div class="hero-facets">
+              <div class="facet-card diamond-tilt">
+                <span class="facet-diamond">◆</span>
+                <div>
+                  <span class="facet-title">AI &amp; MULTI-AGENT ARCHITECT</span>
+                  <span class="facet-sub">BEDROCK • GRAPHRAG • LANGGRAPH</span>
+                </div>
+              </div>
+              <div class="facet-card diamond-tilt">
+                <span class="facet-diamond">◆</span>
+                <div>
+                  <span class="facet-title">SAP ABAP CLOUD CERTIFIED</span>
+                  <span class="facet-sub">ENTERPRISE S/4HANA &amp; RAP</span>
+                </div>
+              </div>
+              <div class="facet-card diamond-tilt">
+                <span class="facet-diamond">◆</span>
+                <div>
+                  <span class="facet-title">IEEE / OTCON 2026 AUTHOR</span>
+                  <span class="facet-sub">BLAZEFACE CNN &amp; DEEP VISION</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Scroll-Rotating Diamond Octahedron Core -->
+          <div class="hero-right">
+            <div class="holo-card-wrapper" id="holo-card">
+              <div class="holo-glow"></div>
+              <div class="holo-card">
+                <div class="holo-scanline"></div>
+                <div class="holo-top">
+                  <div class="holo-chip"></div>
+                  <span class="holo-id">DIAMOND CORE // 23A81A0609</span>
+                </div>
+
+                <!-- 3D Rotating Diamond Crystal Core -->
+                <div class="reactor-stage" id="reactor-stage">
+                  <div class="diamond-orbit d-ring-1"></div>
+                  <div class="diamond-orbit d-ring-2"></div>
+                  <div class="diamond-orbit d-ring-3"></div>
+                  <div class="tesseract-cube diamond-core" id="scroll-cube">
+                    <div class="cube-face front">AI</div>
+                    <div class="cube-face back">SAP</div>
+                    <div class="cube-face right">RAG</div>
+                    <div class="cube-face left">CNN</div>
+                    <div class="cube-face top">AWS</div>
+                    <div class="cube-face bottom">SQL</div>
+                  </div>
+                  <div class="reticle-corner tl"></div>
+                  <div class="reticle-corner tr"></div>
+                  <div class="reticle-corner bl"></div>
+                  <div class="reticle-corner br"></div>
+                </div>
+
+                <div class="holo-info">
+                  <h2 class="holo-name">CHANDRA TEJA SAI</h2>
+                  <p class="holo-role">AI SYSTEMS &amp; ENTERPRISE CLOUD ENGINEER</p>
+                  <div class="holo-tags">
+                    <span>SAP ABAP CLOUD</span>
+                    <span>BEDROCK / GRAPHRAG</span>
+                    <span>PYTORCH</span>
+                  </div>
+                </div>
+
+                <!-- Direct Social Quick-Bar -->
+                <div class="holo-social-bar">
+                  <a href="https://wa.me/917569503305?text=Hi%20Chandra%20Teja%20Sai!" target="_blank" rel="noopener" class="social-chip wa" title="Chat on WhatsApp">
+                    WHATSAPP ↗
+                  </a>
+                  <a href="https://www.instagram.com/the_tej_ki_ng/" target="_blank" rel="noopener" class="social-chip ig" title="Instagram @the_tej_ki_ng">
+                    INSTAGRAM ↗
+                  </a>
+                  <a href="https://github.com/chanteja" target="_blank" rel="noopener" class="social-chip gh" title="GitHub">
+                    GITHUB ↗
+                  </a>
+                </div>
+
+                <div class="holo-footer">
+                  <div>
+                    <span class="micro-label">LOCATION</span>
+                    <span class="micro-val">TANUKU, AP, IN</span>
+                  </div>
+                  <div>
+                    <span class="micro-label">COHORT</span>
+                    <span class="micro-val">2023 — 2027</span>
+                  </div>
+                  <div>
+                    <span class="micro-label">STATUS</span>
+                    <span class="micro-val online">ONLINE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Scroll-Velocity Diamond Marquee Ribbon -->
+    <div class="kinetic-ribbon-wrap">
+      <div class="kinetic-ribbon" id="kinetic-ribbon">
+        <span>◆ AMAZON BEDROCK ◆ GRAPHRAG ◆ LANGGRAPH ◆ SAP ABAP CLOUD ◆ PYTORCH ◆ BLAZEFACE CNN ◆ NEXT.JS ◆ MYSQL 8.0 ◆ OCI GENAI PRO ◆ CAUSAL AI ◆ </span>
+        <span>◆ AMAZON BEDROCK ◆ GRAPHRAG ◆ LANGGRAPH ◆ SAP ABAP CLOUD ◆ PYTORCH ◆ BLAZEFACE CNN ◆ NEXT.JS ◆ MYSQL 8.0 ◆ OCI GENAI PRO ◆ CAUSAL AI ◆ </span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: FLAGSHIP SYSTEMS & RESEARCH (DIAMOND ROTATING CONTAINER) -->
+    <section id="projects" class="section diamond-scroll-section">
+      <div class="diamond-prism-shell">
+        <div class="section-header">
+          <span class="section-tag">// 02. DEPLOYED ARCHITECTURES &amp; RESEARCH</span>
+          <h2 class="section-title">ENGINEERED FOR SCALE &amp; PRECISION</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Project 1 -->
+          <article class="bento-card featured diamond-facet-card">
+            <div class="card-badge">◆ UIPATH AGENTHACK GLOBAL</div>
+            <div class="card-index">01</div>
+            <h3>NEXUS — AI Decision Twin Simulation Platform</h3>
+            <p>
+              An enterprise-grade autonomous decision simulation engine powered by <strong>Amazon Bedrock</strong>, <strong>GraphRAG</strong>, and <strong>LangGraph</strong>. Models multi-variable business causality and simulates strategic outcomes in real time.
+            </p>
+            <div class="tech-pills">
+              <span>Amazon Bedrock</span>
+              <span>GraphRAG</span>
+              <span>LangGraph</span>
+              <span>Python</span>
+            </div>
+            <div class="card-footer">
+              <span class="architecture-note">MULTI-AGENT GRAPH TOPOLOGY</span>
+              <button class="inspect-btn" data-project="nexus">INSPECT BLUEPRINT ↗</button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="bento-card diamond-facet-card">
+            <div class="card-badge">◆ BHARATIYA ANTARIKSH HACKATHON 2026</div>
+            <div class="card-index">02</div>
+            <h3>VYOMA — Earth-Intelligence Orchestration</h3>
+            <p>
+              Architected as part of <strong>Team Vyom Bharata</strong> to orchestrate geospatial telemetry, satellite imagery analysis, and automated environmental intelligence workflows.
+            </p>
+            <div class="tech-pills">
+              <span>Geospatial AI</span>
+              <span>Orchestration</span>
+              <span>Python</span>
+            </div>
+            <div class="card-footer">
+              <span class="architecture-note">TEAM VYOM BHARATA</span>
+              <button class="inspect-btn" data-project="vyoma">INSPECT BLUEPRINT ↗</button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="bento-card diamond-facet-card">
+            <div class="card-badge">◆ BUILD WITH AI // HACK2SKILL</div>
+            <div class="card-index">03</div>
+            <h3>CropDoctor V32 — Causal Agricultural AI</h3>
+            <p>
+              Co-developed with <strong>Team AgriVision</strong>. Fuses physics-guided crop simulation models, causal AI inference, and multi-agent diagnostics inside a responsive Next.js interface.
+            </p>
+            <div class="tech-pills">
+              <span>Next.js</span>
+              <span>Causal AI</span>
+              <span>Physics-Guided ML</span>
+            </div>
+            <div class="card-footer">
+              <span class="architecture-note">TEAM AGRIVISION</span>
+              <button class="inspect-btn" data-project="cropdoctor">INSPECT BLUEPRINT ↗</button>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="bento-card featured diamond-facet-card">
+            <div class="card-badge">◆ PUBLISHED RESEARCH // OTCON 2026</div>
+            <div class="card-index">04</div>
+            <h3>Deep Vision Smart Attendance &amp; Concentration Monitor</h3>
+            <p>
+              Primary author of research submitted to the <strong>5th OPJU International Technology Conference (OTCON 2026)</strong>. Integrates CCTV streams, <strong>BlazeFace CNN</strong>, temporal identity fusion, and <strong>Tesseract OCR</strong> for real-time classroom analytics.
+            </p>
+            <div class="tech-pills">
+              <span>PyTorch</span>
+              <span>BlazeFace CNN</span>
+              <span>Tesseract OCR</span>
+              <span>Temporal Fusion</span>
+            </div>
+            <div class="card-footer">
+              <span class="architecture-note">IEEE / OTCON 2026 SUBMISSION</span>
+              <button class="inspect-btn" data-project="vision">INSPECT BLUEPRINT ↗</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE CAPABILITY MATRIX (DIAMOND ROTATING CONTAINER) -->
+    <section id="stack" class="section diamond-scroll-section">
+      <div class="diamond-prism-shell">
+        <div class="section-header">
+          <span class="section-tag">// 03. TECHNICAL ARSENAL</span>
+          <h2 class="section-title">FULL-SPECTRUM ENGINEERING MATRIX</h2>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">◆ ALL DOMAINS</button>
+          <button class="filter-btn" data-filter="ai">◆ GENERATIVE &amp; VISION AI</button>
+          <button class="filter-btn" data-filter="enterprise">◆ SAP &amp; ENTERPRISE BACKEND</button>
+          <button class="filter-btn" data-filter="fullstack">◆ WEB &amp; CLOUD INFRA</button>
+        </div>
+
+        <div class="skills-constellation" id="skills-grid">
+          <!-- Populated dynamically via JS (No percentages, clean tier crystals) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VERIFIED CERTIFICATIONS (DIAMOND ROTATING CONTAINER) -->
+    <section id="credentials" class="section diamond-scroll-section">
+      <div class="diamond-prism-shell">
+        <div class="section-header">
+          <span class="section-tag">// 04. VERIFIED CREDENTIALS</span>
+          <h2 class="section-title">GLOBAL INDUSTRY CERTIFICATIONS</h2>
+        </div>
+
+        <div class="certs-grid">
+          <div class="cert-card diamond-facet-card">
+            <div class="cert-issuer">◆ SAP GLOBAL CERTIFICATION</div>
+            <h3>SAP Certified – Back-End Developer – ABAP Cloud</h3>
+            <p>Enterprise cloud-native development using ABAP RESTful Application Programming Model (RAP) and SAP S/4HANA.</p>
+            <div class="cert-meta">ISSUED: AUG 2026 // VALID THROUGH: AUG 2027</div>
+          </div>
+
+          <div class="cert-card diamond-facet-card">
+            <div class="cert-issuer">◆ ORACLE CLOUD INFRASTRUCTURE</div>
+            <h3>OCI 2025 Generative AI Professional (1Z0-1127-25)</h3>
+            <p>LLM architecture, RAG pipelines, semantic search, and enterprise OCI Generative AI deployment.</p>
+            <div class="cert-meta">ISSUED: JULY 2025 // CERTIFIED PROFESSIONAL</div>
+          </div>
+
+          <div class="cert-card diamond-facet-card">
+            <div class="cert-issuer">◆ ORACLE DATABASE</div>
+            <h3>MySQL 8.0 Database Developer (1Z0-909)</h3>
+            <p>High-throughput relational schema architecture, query optimization, stored routines, and transaction concurrency.</p>
+            <div class="cert-meta">ISSUED: JULY 2025 // CERTIFIED DEVELOPER</div>
+          </div>
+
+          <div class="cert-card diamond-facet-card">
+            <div class="cert-issuer">◆ SWAYAM — NPTEL</div>
+            <h3>Machine Learning &amp; Internet of Things</h3>
+            <p>Completed rigorous proctored national certifications covering statistical learning models and embedded IoT architectures.</p>
+            <div class="cert-meta">PROCTORED NATIONAL CERTIFICATION // VERIFIED</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COMPLETE ACADEMIC & PERSONAL BIO-DATA DOSSIER (DIAMOND ROTATING CONTAINER) -->
+    <section id="dossier" class="section diamond-scroll-section">
+      <div class="diamond-prism-shell">
+        <div class="section-header">
+          <span class="section-tag">// 05. VERIFIED ACADEMIC &amp; PERSONAL RECORD</span>
+          <h2 class="section-title">OFFICIAL BIO-DATA &amp; ACADEMIC DOSSIER</h2>
+        </div>
+
+        <div class="dossier-container">
+          <!-- Tab Switcher -->
+          <div class="dossier-tabs">
+            <button class="d-tab active" data-tab="academic">ACADEMIC &amp; INSTITUTIONAL</button>
+            <button class="d-tab" data-tab="education">EDUCATION TIMELINE</button>
+            <button class="d-tab" data-tab="personal">IDENTITY, SOCIAL &amp; CONTACT</button>
+            <button class="d-tab" data-tab="family">FAMILY &amp; RESIDENCE</button>
+          </div>
+
+          <!-- Tab 1: Academic & Institutional -->
+          <div class="d-panel active" id="tab-academic">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="d-key">INSTITUTION</span>
+                <span class="d-val">Sri Vasavi Engineering College</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">DEGREE &amp; BRANCH</span>
+                <span class="d-val">B.Tech — Computer Science and Technology</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">ROLL NUMBER</span>
+                <span class="d-val mono">23A81A0609</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">ADMISSION NUMBER</span>
+                <span class="d-val mono">010/CST/2023</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">CURRENT SEMESTER</span>
+                <span class="d-val">VII Semester (2023–2027 Batch)</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">JOINING DATE</span>
+                <span class="d-val">23 August 2023</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">ENTRANCE TYPE</span>
+                <span class="d-val">EAPCET (Management Category)</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">ABC ID</span>
+                <span class="d-val mono">647241838387</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">COLLEGE EMAIL</span>
+                <span class="d-val mono">23A81A0609@sves.org.in</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">CAMPUS TRANSIT HALT</span>
+                <span class="d-val">Tanuku - Bellam Market (Route: Ajjaram-62)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Education Timeline (No percentages) -->
+          <div class="d-panel" id="tab-education">
+            <div class="edu-timeline">
+              <div class="edu-node">
+                <div class="edu-year">2023 — 2027</div>
+                <div class="edu-content">
+                  <h4>Bachelor of Technology (B.Tech) — Computer Science &amp; Technology</h4>
+                  <p>Sri Vasavi Engineering College (Affiliated) • Currently in VII Semester</p>
+                  <span class="edu-score">ACTIVE // ROLL NO: 23A81A0609</span>
+                </div>
+              </div>
+
+              <div class="edu-node">
+                <div class="edu-year">2021 — 2023</div>
+                <div class="edu-content">
+                  <h4>Intermediate (Class XII) — Board of Intermediate Education</h4>
+                  <p>Sasi Junior College • Hall Ticket No: 2304220658</p>
+                  <span class="edu-score">COMPLETED // BOARD OF INTERMEDIATE EDUCATION</span>
+                </div>
+              </div>
+
+              <div class="edu-node">
+                <div class="edu-year">2021</div>
+                <div class="edu-content">
+                  <h4>Secondary School Certificate (S.S.C) — Board of Secondary Education</h4>
+                  <p>Sri Chaitanya EM High School • Hall Ticket No: 2110100949</p>
+                  <span class="edu-score">FIRST CLASS WITH DISTINCTION</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Identity, Social & Contact -->
+          <div class="d-panel" id="tab-personal">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="d-key">FULL NAME</span>
+                <span class="d-val">CHANDRA TEJA SAI</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">DATE OF BIRTH</span>
+                <span class="d-val">06 July 2006</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">WHATSAPP DIRECT</span>
+                <span class="d-val mono"><a href="https://wa.me/917569503305?text=Hi%20Chandra%20Teja%20Sai!" target="_blank" rel="noopener">+91 7569503305 (Chat on WhatsApp) ↗</a></span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">INSTAGRAM</span>
+                <span class="d-val"><a href="https://www.instagram.com/the_tej_ki_ng/" target="_blank" rel="noopener">@the_tej_ki_ng ↗</a></span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">PERSONAL EMAIL</span>
+                <span class="d-val mono">chandratejasai@gmail.com</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">INSTITUTIONAL EMAIL</span>
+                <span class="d-val mono">23A81A0609@sves.org.in</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">GITHUB HANDLE</span>
+                <span class="d-val"><a href="https://github.com/chanteja" target="_blank" rel="noopener">github.com/chanteja ↗</a></span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">LINKEDIN PROFILE</span>
+                <span class="d-val"><a href="https://www.linkedin.com/in/chandra-teja-sai-972a68393" target="_blank" rel="noopener">chandra-teja-sai-972a68393 ↗</a></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Family & Residence -->
+          <div class="d-panel" id="tab-family">
+            <div class="data-grid">
+              <div class="data-item">
+                <span class="d-key">FATHER'S NAME</span>
+                <span class="d-val">CHANDRA SRINIVASU (Business)</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">FATHER'S CONTACT</span>
+                <span class="d-val mono">+91 9963248300</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">MOTHER'S NAME</span>
+                <span class="d-val">CHANDRA SRILAKSHMI (Homemaker)</span>
+              </div>
+              <div class="data-item">
+                <span class="d-key">GENDER &amp; NATIONALITY</span>
+                <span class="d-val">Male • Indian (Hindu)</span>
+              </div>
+              <div class="data-item full-span">
+                <span class="d-key">PERMANENT &amp; CORRESPONDENCE ADDRESS</span>
+                <span class="d-val">10-17-1 Vantapati Vari Street, Old Town Tanuku, West Godavari District, Andhra Pradesh — 534211, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Transmission Footer Card -->
+        <div class="contact-banner">
+          <div>
+            <h3>INITIATE DIRECT TRANSMISSION</h3>
+            <p>Available for AI Engineering, SAP ABAP Cloud Development, and Research Collaborations.</p>
+          </div>
+          <div class="contact-links">
+            <a href="https://wa.me/917569503305?text=Hi%20Chandra%20Teja%20Sai!" target="_blank" rel="noopener" class="whatsapp-cta">WHATSAPP</a>
+            <a href="https://www.instagram.com/the_tej_ki_ng/" target="_blank" rel="noopener" class="insta-cta">INSTAGRAM</a>
+            <a href="mailto:chandratejasai@gmail.com" class="primary-cta">EMAIL</a>
+            <a href="https://github.com/chanteja" target="_blank" rel="noopener" class="secondary-cta">GITHUB</a>
+            <a href="https://www.linkedin.com/in/chandra-teja-sai-972a68393" target="_blank" rel="noopener" class="secondary-cta">LINKEDIN</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Quick-Connect Dock (WhatsApp & Instagram) -->
+  <div class="floating-dock">
+    <a href="https://wa.me/917569503305?text=Hi%20Chandra%20Teja%20Sai!" target="_blank" rel="noopener" class="dock-btn wa-dock" title="Direct WhatsApp Chat (+91 7569503305)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="https://www.instagram.com/the_tej_ki_ng/" target="_blank" rel="noopener" class="dock-btn ig-dock" title="Instagram @the_tej_ki_ng">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <span>@the_tej_ki_ng</span>
+    </a>
+  </div>
+
+  <!-- Project Architecture Modal -->
+  <div id="project-modal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-top">
+        <span id="modal-tag" class="mono">SYSTEM ARCHITECTURE</span>
+        <button id="close-modal" class="close-btn">[ESC / ×]</button>
+      </div>
+      <h3 id="modal-title">Project Title</h3>
+      <p id="modal-desc"></p>
+      <div id="modal-diagram" class="ascii-diagram"></div>
+      <div id="modal-highlights" class="modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Command Line Drawer (`) -->
+  <div id="cli-overlay" class="cli-backdrop">
+    <div class="cli-window">
+      <div class="cli-header">
+        <span>CTS-OS INTERACTIVE SHELL // TYPE 'help' FOR COMMANDS</span>
+        <button id="close-cli" class="close-btn">[×]</button>
+      </div>
+      <div id="cli-output" class="cli-output"></div>
+      <form id="cli-form" class="cli-input-row">
+        <span class="cli-prompt">chandra@nexus:~$</span>
+        <input type="text" id="cli-input" autocomplete="off" placeholder="Try: whoami, projects, certs, contact, whatsapp, insta, clear" />
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>© 2026 CHANDRA TEJA SAI // ENGINEERED IN TANUKU, ANDHRA PRADESH</span>
+    <span>PRESS <kbd>`</kbd> TO TOGGLE NEURAL TERMINAL</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,12 +1,13 @@
-// CTS-OS v2027.9 Zero-Lag Mobile-Turbo & Cyber-Capsule Portfolio Engine
+// CTS-OS v2027.10 Adaptive PC + Mobile Full-Page Spatial Scroll Engine
 
-const isMobile = window.matchMedia("(max-width: 768px)").matches || "ontouchstart" in window;
+const isMobileDevice = () =>
+  window.matchMedia("(max-width: 960px)").matches || "ontouchstart" in window;
 
 document.addEventListener("DOMContentLoaded", () => {
   initBootSequence();
-  initLightStarfieldCanvas();
-  initDesktopCursor();
-  initSmoothScrollReveal();
+  initAdaptiveCanvas();
+  initDesktopCursorAndTilt();
+  initAdaptiveFullPageScroll();
   initMagneticButtons();
   initSkillsMatrix();
   initProjectModals();
@@ -20,12 +21,13 @@ function initBootSequence() {
   const bootScreen = document.getElementById("boot-screen");
   const bootLog = document.getElementById("boot-log");
   const bootBar = document.getElementById("boot-bar");
+  const mode = isMobileDevice() ? "MOBILE 60FPS WAVE-HELIX" : "DESKTOP 3D PERSPECTIVE ORBIT";
 
   const lines = [
-    "[OK] Mounting CTS-OS 60FPS Mobile-Turbo Engine...",
-    "[OK] Switching Geometry to Cyber-Capsule Architecture...",
+    "[OK] Mounting CTS-OS Spatial Engine v2027.10...",
+    `[OK] Device Profile Detected: ${mode}...`,
     "[OK] Linking Direct WhatsApp & Instagram Channels...",
-    "[READY] Smooth Spatial Interface Online."
+    "[READY] Full-Page Orbital Interface Online."
   ];
 
   let idx = 0;
@@ -45,8 +47,8 @@ function initBootSequence() {
   }, 130);
 }
 
-/* 2. Zero-Lag GPU-Light Starfield Canvas (No O(n^2) mobile lag!) */
-function initLightStarfieldCanvas() {
+/* 2. Adaptive Canvas (Constellation on PC, Lightweight Orbital Particles on Mobile) */
+function initAdaptiveCanvas() {
   const canvas = document.getElementById("neural-canvas");
   const ctx = canvas.getContext("2d", { alpha: true });
   let width = (canvas.width = window.innerWidth);
@@ -61,15 +63,27 @@ function initLightStarfieldCanvas() {
     }, 150);
   });
 
-  // Fewer nodes on mobile for locked 60fps scrolling
-  const count = isMobile ? 28 : 55;
-  const stars = Array.from({ length: count }, () => ({
+  const mobile = isMobileDevice();
+  const count = mobile ? 26 : 60;
+  const nodes = Array.from({ length: count }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: (Math.random() - 0.5) * 0.35,
-    r: Math.random() * 1.8 + 0.8
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 1.8 + 0.9
   }));
+
+  const mouse = { x: width / 2, y: height / 2 };
+  if (!mobile) {
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      },
+      { passive: true }
+    );
+  }
 
   let accent = "#00f5d4";
   const updateAccent = () => {
@@ -82,38 +96,47 @@ function initLightStarfieldCanvas() {
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = accent;
 
-    for (let i = 0; i < stars.length; i++) {
-      const s = stars[i];
-      s.x += s.vx;
-      s.y += s.vy;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
 
-      if (s.x < 0) s.x = width;
-      else if (s.x > width) s.x = 0;
-      if (s.y < 0) s.y = height;
-      else if (s.y > height) s.y = 0;
+      if (a.x < 0) a.x = width;
+      else if (a.x > width) a.x = 0;
+      if (a.y < 0) a.y = height;
+      else if (a.y > height) a.y = 0;
 
-      ctx.globalAlpha = 0.45;
+      ctx.globalAlpha = 0.48;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Light constellation lines only on desktop
-    if (!isMobile) {
+    if (!mobile) {
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 0.8;
-      for (let i = 0; i < stars.length; i++) {
-        for (let j = i + 1; j < stars.length; j++) {
-          const dx = stars[i].x - stars[j].x;
-          const dy = stars[i].y - stars[j].y;
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 15000) {
-            ctx.globalAlpha = (1 - distSq / 15000) * 0.14;
+          if (distSq < 16000) {
+            ctx.globalAlpha = (1 - distSq / 16000) * 0.16;
             ctx.beginPath();
-            ctx.moveTo(stars[i].x, stars[i].y);
-            ctx.lineTo(stars[j].x, stars[j].y);
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
             ctx.stroke();
           }
+        }
+        const mdx = nodes[i].x - mouse.x;
+        const mdy = nodes[i].y - mouse.y;
+        const mDistSq = mdx * mdx + mdy * mdy;
+        if (mDistSq < 26000) {
+          ctx.globalAlpha = (1 - mDistSq / 26000) * 0.32;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
         }
       }
     }
@@ -123,21 +146,22 @@ function initLightStarfieldCanvas() {
   requestAnimationFrame(draw);
 }
 
-/* 3. Desktop-Only Cursor & Spotlight */
-function initDesktopCursor() {
-  if (isMobile) return;
+/* 3. Desktop Cursor, Ambient Spotlight & Card Hover Tilt */
+function initDesktopCursorAndTilt() {
+  if (isMobileDevice()) return;
   const dot = document.getElementById("cursor-dot");
   const ring = document.getElementById("cursor-ring");
   const spotlight = document.getElementById("spotlight-glow");
-  if (!dot || !ring) return;
 
   window.addEventListener(
     "mousemove",
     (e) => {
-      dot.style.left = `${e.clientX}px`;
-      dot.style.top = `${e.clientY}px`;
-      ring.style.left = `${e.clientX}px`;
-      ring.style.top = `${e.clientY}px`;
+      if (dot && ring) {
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top = `${e.clientY}px`;
+        ring.style.left = `${e.clientX}px`;
+        ring.style.top = `${e.clientY}px`;
+      }
       if (spotlight) {
         spotlight.style.left = `${e.clientX}px`;
         spotlight.style.top = `${e.clientY}px`;
@@ -145,29 +169,126 @@ function initDesktopCursor() {
     },
     { passive: true }
   );
+
+  const wrapper = document.getElementById("holo-card");
+  const card = wrapper?.querySelector(".holo-card");
+  if (wrapper && card) {
+    wrapper.addEventListener("mousemove", (e) => {
+      const rect = wrapper.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`;
+    });
+    wrapper.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1000px) rotateY(0deg) rotateX(0deg)";
+    });
+  }
 }
 
-/* 4. Zero-Lag IntersectionObserver Scroll Reveal (No continuous scroll listener jank!) */
-function initSmoothScrollReveal() {
-  const sections = document.querySelectorAll(".reveal-card");
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-  );
+/* 4. ADAPTIVE FULL-PAGE SCROLL ANIMATION (PC 3D Orbital Swing + Mobile 60FPS Wave-Helix) */
+function initAdaptiveFullPageScroll() {
+  const vortexOuter = document.getElementById("vortex-outer");
+  const vortexMid = document.getElementById("vortex-mid");
+  const vortexInner = document.getElementById("vortex-inner");
+  const ring1 = document.getElementById("hero-ring-1");
+  const ring2 = document.getElementById("hero-ring-2");
+  const ring3 = document.getElementById("hero-ring-3");
+  const coreSphere = document.getElementById("hero-core-sphere");
+  const ribbon = document.getElementById("kinetic-ribbon");
+  const sections = document.querySelectorAll(".spatial-scroll-section");
+  const innerCards = document.querySelectorAll(".spatial-card");
 
-  sections.forEach((sec) => observer.observe(sec));
+  let ticking = false;
+
+  function renderScrollFrame() {
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight;
+    const mobile = isMobileDevice();
+
+    // A. Rotate Background Circular Orbital Vortex on Scroll (Both PC & Mobile, GPU-composited)
+    if (vortexOuter && vortexMid && vortexInner) {
+      vortexOuter.style.transform = `rotate(${scrollY * 0.12}deg)`;
+      vortexMid.style.transform = `rotate(${-scrollY * 0.2}deg)`;
+      vortexInner.style.transform = `rotate(${scrollY * 0.28}deg)`;
+    }
+
+    // B. Rotate Hero Gyroscope Rings & Pulse Core on Scroll
+    if (ring1 && ring2 && ring3 && coreSphere) {
+      ring1.style.transform = `rotate(${scrollY * 0.35}deg)`;
+      ring2.style.transform = `rotate(${-scrollY * 0.5}deg)`;
+      ring3.style.transform = `rotate(${scrollY * 0.7}deg)`;
+      const pulse = 1 + Math.sin(scrollY * 0.01) * 0.06;
+      coreSphere.style.transform = `scale(${pulse})`;
+    }
+
+    // C. Scroll-Driven Kinetic Marquee Ribbon
+    if (ribbon) {
+      ribbon.style.transform = `translate3d(${-(scrollY * 0.32) % 900}px, 0, 0)`;
+    }
+
+    // D. FULL-PAGE SECTION ANIMATION (Tailored per Device!)
+    sections.forEach((sec, idx) => {
+      const rect = sec.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const offset = (center - vh / 2) / vh; // -1 to +1
+      const clamped = Math.max(-1.15, Math.min(1.15, offset));
+      const dir = idx % 2 === 0 ? 1 : -1;
+
+      if (mobile) {
+        // MOBILE: Smooth 2D GPU-composited Orbital Wave-Swing (Zero 3D clipping or lag!)
+        const rotZ = clamped * 3.2 * dir;
+        const shiftX = clamped * 12 * dir;
+        const scale = 1 - Math.min(0.05, Math.abs(clamped) * 0.04);
+        const opacity = 1 - Math.min(0.35, Math.max(0, (Math.abs(clamped) - 0.65) * 0.7));
+
+        sec.style.transform = `translate3d(${shiftX}px, 0, 0) rotate(${rotZ}deg) scale(${scale})`;
+        sec.style.opacity = opacity;
+      } else {
+        // PC / DESKTOP: Full 3D Orbital Swing & Tilt across entire page
+        const rotZ = clamped * 6.5 * dir;
+        const rotX = clamped * 10;
+        const rotY = clamped * -9 * dir;
+        const scale = 1 - Math.min(0.07, Math.abs(clamped) * 0.05);
+        const opacity = 1 - Math.min(0.4, Math.max(0, (Math.abs(clamped) - 0.6) * 0.75));
+
+        sec.style.transform = `perspective(1600px) rotateZ(${rotZ}deg) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
+        sec.style.opacity = opacity;
+      }
+    });
+
+    // E. Subtle Counter-Float on Project & Cert Cards (Desktop only for extra depth)
+    if (!mobile) {
+      innerCards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        const offset = (rect.top + rect.height / 2 - vh / 2) / vh;
+        const clamped = Math.max(-1, Math.min(1, offset));
+        const dir = i % 2 === 0 ? -1 : 1;
+        card.style.transform = `translate3d(0, ${clamped * 8}px, 0) rotate(${clamped * 1.8 * dir}deg)`;
+      });
+    } else {
+      innerCards.forEach((card) => {
+        card.style.transform = "none";
+      });
+    }
+
+    ticking = false;
+  }
+
+  function onScrollOrResize() {
+    if (!ticking) {
+      requestAnimationFrame(renderScrollFrame);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", onScrollOrResize, { passive: true });
+  renderScrollFrame();
 }
 
 /* 5. Desktop Magnetic Buttons */
 function initMagneticButtons() {
-  if (isMobile) return;
+  if (isMobileDevice()) return;
   document.querySelectorAll(".magnetic").forEach((btn) => {
     btn.addEventListener("mousemove", (e) => {
       const rect = btn.getBoundingClientRect();
@@ -358,7 +479,7 @@ function initInteractiveCLI() {
     overlay.classList.add("open");
     input.focus();
     if (!output.innerHTML) {
-      printLine("CTS-OS Capsule Shell initialized. Type 'help' to inspect available commands.");
+      printLine("CTS-OS Orbital Shell initialized. Type 'help' to inspect available commands.");
     }
   }
 

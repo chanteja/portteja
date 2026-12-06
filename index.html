@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>CHANDRA TEJA SAI // CYBER-CAPSULE SPATIAL PORTFOLIO</title>
+  <title>CHANDRA TEJA SAI // 3D ORBITAL &amp; HELIX SPATIAL PORTFOLIO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Desktop-only Cursor & Ambient Spotlight -->
+  <!-- Desktop-only Quantum Reticle Cursor & Ambient Spotlight -->
   <div id="cursor-dot"></div>
   <div id="cursor-ring"></div>
   <div id="spotlight-glow"></div>
 
-  <!-- GPU-Light Ambient Starfield Canvas -->
+  <!-- Adaptive 3D Neural Constellation & Wave Canvas -->
   <canvas id="neural-canvas"></canvas>
 
-  <!-- Lightweight Rotating Orbital Capsule Rings -->
-  <div class="orbital-bg-stage" aria-hidden="true">
-    <div class="orbital-ring ring-outer" id="orbit-outer"></div>
-    <div class="orbital-ring ring-inner" id="orbit-inner"></div>
+  <!-- Full-Viewport Scroll-Driven Orbital Gyroscope Portal (Circular, NOT Diamond) -->
+  <div class="orbital-vortex-stage" aria-hidden="true">
+    <div class="vortex-circle ring-outer" id="vortex-outer"></div>
+    <div class="vortex-circle ring-mid" id="vortex-mid"></div>
+    <div class="vortex-circle ring-inner" id="vortex-inner"></div>
   </div>
 
   <!-- Fast Boot Sequence Overlay -->
@@ -29,7 +30,7 @@
     <div class="boot-box">
       <div class="boot-header">
         <span class="pulse-dot"></span>
-        <span>CTS-OS v2027.9 // 60FPS MOBILE-TURBO ENGINE</span>
+        <span>CTS-OS v2027.10 // ADAPTIVE PC + MOBILE SPATIAL ENGINE</span>
       </div>
       <div id="boot-log" class="boot-log"></div>
       <div class="boot-bar-wrap">
@@ -54,7 +55,7 @@
     </nav>
 
     <div class="hud-controls">
-      <button id="theme-toggle" class="hud-btn" title="Switch Color Spectrum">
+      <button id="theme-toggle" class="hud-btn" title="Switch Reality Spectrum">
         <span class="btn-icon">◉</span> <span id="theme-label">QUANTUM TEAL</span>
       </button>
       <button id="terminal-toggle" class="hud-btn accent-btn" title="Open Interactive Shell (`)">
@@ -63,10 +64,10 @@
     </div>
   </header>
 
-  <!-- Main Smooth-Scroll Container -->
+  <!-- Main Adaptive Full-Page Scroll Container -->
   <main id="app-main">
-    <!-- SECTION 1: HERO / ORBITAL CAPSULE CORE -->
-    <section id="hero" class="section hero-section reveal-card">
+    <!-- SECTION 1: HERO / ORBITAL HELIX CAPSULE -->
+    <section id="hero" class="section hero-section spatial-scroll-section">
       <div class="capsule-shell">
         <div class="hero-grid">
           <div class="hero-left">
@@ -87,7 +88,7 @@
 
             <div class="hero-actions">
               <a href="#projects" class="primary-cta magnetic">
-                <span>EXPLORE SYSTEMS</span>
+                <span>EXPLORE DEPLOYED SYSTEMS</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
               <a href="https://wa.me/917569503305?text=Hi%20Chandra%20Teja%20Sai,%20I%20visited%20your%20portfolio!" target="_blank" rel="noopener" class="whatsapp-cta magnetic">
@@ -99,7 +100,7 @@
               </button>
             </div>
 
-            <!-- Rounded Pill Highlight Badges -->
+            <!-- Rounded Orbital Highlight Badges -->
             <div class="hero-facets">
               <div class="facet-card">
                 <span class="facet-orb">◉</span>
@@ -125,23 +126,24 @@
             </div>
           </div>
 
-          <!-- Smooth Gyroscope Capsule Core -->
+          <!-- 3D Scroll-Rotating Orbital Gyroscope Reactor (Circular, Smooth on PC & Mobile) -->
           <div class="hero-right">
             <div class="holo-card-wrapper" id="holo-card">
               <div class="holo-card">
+                <div class="holo-scanline"></div>
                 <div class="holo-top">
                   <div class="holo-chip"></div>
-                  <span class="holo-id">CAPSULE CORE // 23A81A0609</span>
+                  <span class="holo-id">ORBITAL CORE // 23A81A0609</span>
                 </div>
 
-                <!-- Circular / Capsule Orbital Gyroscope -->
+                <!-- Circular 3D Scroll-Driven Gyroscope Stage -->
                 <div class="reactor-stage">
-                  <div class="gyro-circle c-ring-1"></div>
-                  <div class="gyro-circle c-ring-2"></div>
-                  <div class="gyro-circle c-ring-3"></div>
-                  <div class="core-sphere">
+                  <div class="gyro-circle c-ring-1" id="hero-ring-1"></div>
+                  <div class="gyro-circle c-ring-2" id="hero-ring-2"></div>
+                  <div class="gyro-circle c-ring-3" id="hero-ring-3"></div>
+                  <div class="core-sphere" id="hero-core-sphere">
                     <span class="core-tag">CTS-AI</span>
-                    <span class="core-sub">SYSTEMS</span>
+                    <span class="core-sub">NEXUS</span>
                   </div>
                 </div>
 
@@ -189,16 +191,16 @@
       </div>
     </section>
 
-    <!-- Pure-CSS Hardware-Accelerated Marquee Ribbon -->
+    <!-- Scroll-Reactive Kinetic Marquee Ribbon -->
     <div class="kinetic-ribbon-wrap">
-      <div class="kinetic-ribbon">
+      <div class="kinetic-ribbon" id="kinetic-ribbon">
         <span>● AMAZON BEDROCK ● GRAPHRAG ● LANGGRAPH ● SAP ABAP CLOUD ● PYTORCH ● BLAZEFACE CNN ● NEXT.JS ● MYSQL 8.0 ● OCI GENAI PRO ● CAUSAL AI ● </span>
         <span>● AMAZON BEDROCK ● GRAPHRAG ● LANGGRAPH ● SAP ABAP CLOUD ● PYTORCH ● BLAZEFACE CNN ● NEXT.JS ● MYSQL 8.0 ● OCI GENAI PRO ● CAUSAL AI ● </span>
       </div>
     </div>
 
-    <!-- SECTION 2: FLAGSHIP SYSTEMS & RESEARCH -->
-    <section id="projects" class="section reveal-card">
+    <!-- SECTION 2: FLAGSHIP SYSTEMS & RESEARCH (FULL-PAGE SCROLL ROTATING CAPSULE) -->
+    <section id="projects" class="section spatial-scroll-section">
       <div class="capsule-shell">
         <div class="section-header">
           <span class="section-tag">// 02. DEPLOYED ARCHITECTURES &amp; RESEARCH</span>
@@ -207,7 +209,7 @@
 
         <div class="bento-grid">
           <!-- Project 1 -->
-          <article class="bento-card featured">
+          <article class="bento-card featured spatial-card">
             <div class="card-badge">● UIPATH AGENTHACK GLOBAL</div>
             <div class="card-index">01</div>
             <h3>NEXUS — AI Decision Twin Simulation Platform</h3>
@@ -227,7 +229,7 @@
           </article>
 
           <!-- Project 2 -->
-          <article class="bento-card">
+          <article class="bento-card spatial-card">
             <div class="card-badge">● BHARATIYA ANTARIKSH HACKATHON 2026</div>
             <div class="card-index">02</div>
             <h3>VYOMA — Earth-Intelligence Orchestration</h3>
@@ -246,7 +248,7 @@
           </article>
 
           <!-- Project 3 -->
-          <article class="bento-card">
+          <article class="bento-card spatial-card">
             <div class="card-badge">● BUILD WITH AI // HACK2SKILL</div>
             <div class="card-index">03</div>
             <h3>CropDoctor V32 — Causal Agricultural AI</h3>
@@ -265,7 +267,7 @@
           </article>
 
           <!-- Project 4 -->
-          <article class="bento-card featured">
+          <article class="bento-card featured spatial-card">
             <div class="card-badge">● PUBLISHED RESEARCH // OTCON 2026</div>
             <div class="card-index">04</div>
             <h3>Deep Vision Smart Attendance &amp; Concentration Monitor</h3>
@@ -287,8 +289,8 @@
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE CAPABILITY MATRIX -->
-    <section id="stack" class="section reveal-card">
+    <!-- SECTION 3: INTERACTIVE CAPABILITY MATRIX (FULL-PAGE SCROLL ROTATING CAPSULE) -->
+    <section id="stack" class="section spatial-scroll-section">
       <div class="capsule-shell">
         <div class="section-header">
           <span class="section-tag">// 03. TECHNICAL ARSENAL</span>
@@ -308,8 +310,8 @@
       </div>
     </section>
 
-    <!-- SECTION 4: VERIFIED CERTIFICATIONS -->
-    <section id="credentials" class="section reveal-card">
+    <!-- SECTION 4: VERIFIED CERTIFICATIONS (FULL-PAGE SCROLL ROTATING CAPSULE) -->
+    <section id="credentials" class="section spatial-scroll-section">
       <div class="capsule-shell">
         <div class="section-header">
           <span class="section-tag">// 04. VERIFIED CREDENTIALS</span>
@@ -317,28 +319,28 @@
         </div>
 
         <div class="certs-grid">
-          <div class="cert-card">
+          <div class="cert-card spatial-card">
             <div class="cert-issuer">● SAP GLOBAL CERTIFICATION</div>
             <h3>SAP Certified – Back-End Developer – ABAP Cloud</h3>
             <p>Enterprise cloud-native development using ABAP RESTful Application Programming Model (RAP) and SAP S/4HANA.</p>
             <div class="cert-meta">ISSUED: AUG 2026 // VALID THROUGH: AUG 2027</div>
           </div>
 
-          <div class="cert-card">
+          <div class="cert-card spatial-card">
             <div class="cert-issuer">● ORACLE CLOUD INFRASTRUCTURE</div>
             <h3>OCI 2025 Generative AI Professional (1Z0-1127-25)</h3>
             <p>LLM architecture, RAG pipelines, semantic search, and enterprise OCI Generative AI deployment.</p>
             <div class="cert-meta">ISSUED: JULY 2025 // CERTIFIED PROFESSIONAL</div>
           </div>
 
-          <div class="cert-card">
+          <div class="cert-card spatial-card">
             <div class="cert-issuer">● ORACLE DATABASE</div>
             <h3>MySQL 8.0 Database Developer (1Z0-909)</h3>
             <p>High-throughput relational schema architecture, query optimization, stored routines, and transaction concurrency.</p>
             <div class="cert-meta">ISSUED: JULY 2025 // CERTIFIED DEVELOPER</div>
           </div>
 
-          <div class="cert-card">
+          <div class="cert-card spatial-card">
             <div class="cert-issuer">● SWAYAM — NPTEL</div>
             <h3>Machine Learning &amp; Internet of Things</h3>
             <p>Completed rigorous proctored national certifications covering statistical learning models and embedded IoT architectures.</p>
@@ -348,8 +350,8 @@
       </div>
     </section>
 
-    <!-- SECTION 5: COMPLETE ACADEMIC & PERSONAL BIO-DATA DOSSIER -->
-    <section id="dossier" class="section reveal-card">
+    <!-- SECTION 5: COMPLETE ACADEMIC & PERSONAL BIO-DATA DOSSIER (FULL-PAGE SCROLL ROTATING CAPSULE) -->
+    <section id="dossier" class="section spatial-scroll-section">
       <div class="capsule-shell">
         <div class="section-header">
           <span class="section-tag">// 05. VERIFIED ACADEMIC &amp; PERSONAL RECORD</span>

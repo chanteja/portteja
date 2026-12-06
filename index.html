@@ -2,35 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHANDRA TEJA SAI // DIAMOND KINETIC SPATIAL PORTFOLIO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CHANDRA TEJA SAI // CYBER-CAPSULE SPATIAL PORTFOLIO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,800;1,400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Custom Quantum Reticle Cursor & Ambient Spotlight -->
+  <!-- Desktop-only Cursor & Ambient Spotlight -->
   <div id="cursor-dot"></div>
   <div id="cursor-ring"></div>
   <div id="spotlight-glow"></div>
 
-  <!-- Interactive 3D Neural Particle & Diamond Lattice Canvas -->
+  <!-- GPU-Light Ambient Starfield Canvas -->
   <canvas id="neural-canvas"></canvas>
 
-  <!-- Full-Viewport Rotating Diamond Energy Vortex Frame -->
-  <div class="diamond-vortex-stage" aria-hidden="true">
-    <div class="vortex-diamond d-outer" id="vortex-outer"></div>
-    <div class="vortex-diamond d-mid" id="vortex-mid"></div>
-    <div class="vortex-diamond d-inner" id="vortex-inner"></div>
+  <!-- Lightweight Rotating Orbital Capsule Rings -->
+  <div class="orbital-bg-stage" aria-hidden="true">
+    <div class="orbital-ring ring-outer" id="orbit-outer"></div>
+    <div class="orbital-ring ring-inner" id="orbit-inner"></div>
   </div>
 
-  <!-- Boot Sequence Overlay -->
+  <!-- Fast Boot Sequence Overlay -->
   <div id="boot-screen">
     <div class="boot-box">
       <div class="boot-header">
         <span class="pulse-dot"></span>
-        <span>CTS-OS v2027.8 // DIAMOND SPATIAL ENGINE</span>
+        <span>CTS-OS v2027.9 // 60FPS MOBILE-TURBO ENGINE</span>
       </div>
       <div id="boot-log" class="boot-log"></div>
       <div class="boot-bar-wrap">
@@ -42,7 +41,7 @@
   <!-- Top HUD Telemetry Bar -->
   <header class="hud-header">
     <div class="hud-brand">
-      <span class="hex-badge">◈ 0x23A81A0609</span>
+      <span class="hex-badge">● 0x23A81A0609</span>
       <span class="brand-name">CHANDRA TEJA SAI</span>
     </div>
 
@@ -55,8 +54,8 @@
     </nav>
 
     <div class="hud-controls">
-      <button id="theme-toggle" class="hud-btn" title="Switch Reality Spectrum">
-        <span class="btn-icon">◈</span> <span id="theme-label">QUANTUM TEAL</span>
+      <button id="theme-toggle" class="hud-btn" title="Switch Color Spectrum">
+        <span class="btn-icon">◉</span> <span id="theme-label">QUANTUM TEAL</span>
       </button>
       <button id="terminal-toggle" class="hud-btn accent-btn" title="Open Interactive Shell (`)">
         <span>&gt;_ CLI</span>
@@ -64,11 +63,11 @@
     </div>
   </header>
 
-  <!-- Main Spatial Diamond Scroll Container -->
+  <!-- Main Smooth-Scroll Container -->
   <main id="app-main">
-    <!-- SECTION 1: HERO / DIAMOND PRISM CORE -->
-    <section id="hero" class="section hero-section diamond-scroll-section">
-      <div class="diamond-prism-shell">
+    <!-- SECTION 1: HERO / ORBITAL CAPSULE CORE -->
+    <section id="hero" class="section hero-section reveal-card">
+      <div class="capsule-shell">
         <div class="hero-grid">
           <div class="hero-left">
             <div class="status-pill">
@@ -78,7 +77,7 @@
 
             <h1 class="hero-title">
               <span class="block-reveal">ARCHITECTING</span>
-              <span class="gradient-text glitch" data-text="AUTONOMOUS">AUTONOMOUS</span>
+              <span class="gradient-text">AUTONOMOUS</span>
               <span class="block-reveal">INTELLIGENCE.</span>
             </h1>
 
@@ -88,7 +87,7 @@
 
             <div class="hero-actions">
               <a href="#projects" class="primary-cta magnetic">
-                <span>EXPLORE DEPLOYED SYSTEMS</span>
+                <span>EXPLORE SYSTEMS</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
               <a href="https://wa.me/917569503305?text=Hi%20Chandra%20Teja%20Sai,%20I%20visited%20your%20portfolio!" target="_blank" rel="noopener" class="whatsapp-cta magnetic">
@@ -100,24 +99,24 @@
               </button>
             </div>
 
-            <!-- Diamond Facet Highlight Badges (No Percentage!) -->
+            <!-- Rounded Pill Highlight Badges -->
             <div class="hero-facets">
-              <div class="facet-card diamond-tilt">
-                <span class="facet-diamond">◆</span>
+              <div class="facet-card">
+                <span class="facet-orb">◉</span>
                 <div>
                   <span class="facet-title">AI &amp; MULTI-AGENT ARCHITECT</span>
                   <span class="facet-sub">BEDROCK • GRAPHRAG • LANGGRAPH</span>
                 </div>
               </div>
-              <div class="facet-card diamond-tilt">
-                <span class="facet-diamond">◆</span>
+              <div class="facet-card">
+                <span class="facet-orb">◉</span>
                 <div>
                   <span class="facet-title">SAP ABAP CLOUD CERTIFIED</span>
                   <span class="facet-sub">ENTERPRISE S/4HANA &amp; RAP</span>
                 </div>
               </div>
-              <div class="facet-card diamond-tilt">
-                <span class="facet-diamond">◆</span>
+              <div class="facet-card">
+                <span class="facet-orb">◉</span>
                 <div>
                   <span class="facet-title">IEEE / OTCON 2026 AUTHOR</span>
                   <span class="facet-sub">BLAZEFACE CNN &amp; DEEP VISION</span>
@@ -126,34 +125,24 @@
             </div>
           </div>
 
-          <!-- 3D Scroll-Rotating Diamond Octahedron Core -->
+          <!-- Smooth Gyroscope Capsule Core -->
           <div class="hero-right">
             <div class="holo-card-wrapper" id="holo-card">
-              <div class="holo-glow"></div>
               <div class="holo-card">
-                <div class="holo-scanline"></div>
                 <div class="holo-top">
                   <div class="holo-chip"></div>
-                  <span class="holo-id">DIAMOND CORE // 23A81A0609</span>
+                  <span class="holo-id">CAPSULE CORE // 23A81A0609</span>
                 </div>
 
-                <!-- 3D Rotating Diamond Crystal Core -->
-                <div class="reactor-stage" id="reactor-stage">
-                  <div class="diamond-orbit d-ring-1"></div>
-                  <div class="diamond-orbit d-ring-2"></div>
-                  <div class="diamond-orbit d-ring-3"></div>
-                  <div class="tesseract-cube diamond-core" id="scroll-cube">
-                    <div class="cube-face front">AI</div>
-                    <div class="cube-face back">SAP</div>
-                    <div class="cube-face right">RAG</div>
-                    <div class="cube-face left">CNN</div>
-                    <div class="cube-face top">AWS</div>
-                    <div class="cube-face bottom">SQL</div>
+                <!-- Circular / Capsule Orbital Gyroscope -->
+                <div class="reactor-stage">
+                  <div class="gyro-circle c-ring-1"></div>
+                  <div class="gyro-circle c-ring-2"></div>
+                  <div class="gyro-circle c-ring-3"></div>
+                  <div class="core-sphere">
+                    <span class="core-tag">CTS-AI</span>
+                    <span class="core-sub">SYSTEMS</span>
                   </div>
-                  <div class="reticle-corner tl"></div>
-                  <div class="reticle-corner tr"></div>
-                  <div class="reticle-corner bl"></div>
-                  <div class="reticle-corner br"></div>
                 </div>
 
                 <div class="holo-info">
@@ -200,17 +189,17 @@
       </div>
     </section>
 
-    <!-- Kinetic Scroll-Velocity Diamond Marquee Ribbon -->
+    <!-- Pure-CSS Hardware-Accelerated Marquee Ribbon -->
     <div class="kinetic-ribbon-wrap">
-      <div class="kinetic-ribbon" id="kinetic-ribbon">
-        <span>◆ AMAZON BEDROCK ◆ GRAPHRAG ◆ LANGGRAPH ◆ SAP ABAP CLOUD ◆ PYTORCH ◆ BLAZEFACE CNN ◆ NEXT.JS ◆ MYSQL 8.0 ◆ OCI GENAI PRO ◆ CAUSAL AI ◆ </span>
-        <span>◆ AMAZON BEDROCK ◆ GRAPHRAG ◆ LANGGRAPH ◆ SAP ABAP CLOUD ◆ PYTORCH ◆ BLAZEFACE CNN ◆ NEXT.JS ◆ MYSQL 8.0 ◆ OCI GENAI PRO ◆ CAUSAL AI ◆ </span>
+      <div class="kinetic-ribbon">
+        <span>● AMAZON BEDROCK ● GRAPHRAG ● LANGGRAPH ● SAP ABAP CLOUD ● PYTORCH ● BLAZEFACE CNN ● NEXT.JS ● MYSQL 8.0 ● OCI GENAI PRO ● CAUSAL AI ● </span>
+        <span>● AMAZON BEDROCK ● GRAPHRAG ● LANGGRAPH ● SAP ABAP CLOUD ● PYTORCH ● BLAZEFACE CNN ● NEXT.JS ● MYSQL 8.0 ● OCI GENAI PRO ● CAUSAL AI ● </span>
       </div>
     </div>
 
-    <!-- SECTION 2: FLAGSHIP SYSTEMS & RESEARCH (DIAMOND ROTATING CONTAINER) -->
-    <section id="projects" class="section diamond-scroll-section">
-      <div class="diamond-prism-shell">
+    <!-- SECTION 2: FLAGSHIP SYSTEMS & RESEARCH -->
+    <section id="projects" class="section reveal-card">
+      <div class="capsule-shell">
         <div class="section-header">
           <span class="section-tag">// 02. DEPLOYED ARCHITECTURES &amp; RESEARCH</span>
           <h2 class="section-title">ENGINEERED FOR SCALE &amp; PRECISION</h2>
@@ -218,8 +207,8 @@
 
         <div class="bento-grid">
           <!-- Project 1 -->
-          <article class="bento-card featured diamond-facet-card">
-            <div class="card-badge">◆ UIPATH AGENTHACK GLOBAL</div>
+          <article class="bento-card featured">
+            <div class="card-badge">● UIPATH AGENTHACK GLOBAL</div>
             <div class="card-index">01</div>
             <h3>NEXUS — AI Decision Twin Simulation Platform</h3>
             <p>
@@ -238,8 +227,8 @@
           </article>
 
           <!-- Project 2 -->
-          <article class="bento-card diamond-facet-card">
-            <div class="card-badge">◆ BHARATIYA ANTARIKSH HACKATHON 2026</div>
+          <article class="bento-card">
+            <div class="card-badge">● BHARATIYA ANTARIKSH HACKATHON 2026</div>
             <div class="card-index">02</div>
             <h3>VYOMA — Earth-Intelligence Orchestration</h3>
             <p>
@@ -257,8 +246,8 @@
           </article>
 
           <!-- Project 3 -->
-          <article class="bento-card diamond-facet-card">
-            <div class="card-badge">◆ BUILD WITH AI // HACK2SKILL</div>
+          <article class="bento-card">
+            <div class="card-badge">● BUILD WITH AI // HACK2SKILL</div>
             <div class="card-index">03</div>
             <h3>CropDoctor V32 — Causal Agricultural AI</h3>
             <p>
@@ -276,8 +265,8 @@
           </article>
 
           <!-- Project 4 -->
-          <article class="bento-card featured diamond-facet-card">
-            <div class="card-badge">◆ PUBLISHED RESEARCH // OTCON 2026</div>
+          <article class="bento-card featured">
+            <div class="card-badge">● PUBLISHED RESEARCH // OTCON 2026</div>
             <div class="card-index">04</div>
             <h3>Deep Vision Smart Attendance &amp; Concentration Monitor</h3>
             <p>
@@ -298,59 +287,59 @@
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE CAPABILITY MATRIX (DIAMOND ROTATING CONTAINER) -->
-    <section id="stack" class="section diamond-scroll-section">
-      <div class="diamond-prism-shell">
+    <!-- SECTION 3: INTERACTIVE CAPABILITY MATRIX -->
+    <section id="stack" class="section reveal-card">
+      <div class="capsule-shell">
         <div class="section-header">
           <span class="section-tag">// 03. TECHNICAL ARSENAL</span>
           <h2 class="section-title">FULL-SPECTRUM ENGINEERING MATRIX</h2>
         </div>
 
         <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">◆ ALL DOMAINS</button>
-          <button class="filter-btn" data-filter="ai">◆ GENERATIVE &amp; VISION AI</button>
-          <button class="filter-btn" data-filter="enterprise">◆ SAP &amp; ENTERPRISE BACKEND</button>
-          <button class="filter-btn" data-filter="fullstack">◆ WEB &amp; CLOUD INFRA</button>
+          <button class="filter-btn active" data-filter="all">● ALL DOMAINS</button>
+          <button class="filter-btn" data-filter="ai">● GENERATIVE &amp; VISION AI</button>
+          <button class="filter-btn" data-filter="enterprise">● SAP &amp; ENTERPRISE BACKEND</button>
+          <button class="filter-btn" data-filter="fullstack">● WEB &amp; CLOUD INFRA</button>
         </div>
 
         <div class="skills-constellation" id="skills-grid">
-          <!-- Populated dynamically via JS (No percentages, clean tier crystals) -->
+          <!-- Populated dynamically via JS -->
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: VERIFIED CERTIFICATIONS (DIAMOND ROTATING CONTAINER) -->
-    <section id="credentials" class="section diamond-scroll-section">
-      <div class="diamond-prism-shell">
+    <!-- SECTION 4: VERIFIED CERTIFICATIONS -->
+    <section id="credentials" class="section reveal-card">
+      <div class="capsule-shell">
         <div class="section-header">
           <span class="section-tag">// 04. VERIFIED CREDENTIALS</span>
           <h2 class="section-title">GLOBAL INDUSTRY CERTIFICATIONS</h2>
         </div>
 
         <div class="certs-grid">
-          <div class="cert-card diamond-facet-card">
-            <div class="cert-issuer">◆ SAP GLOBAL CERTIFICATION</div>
+          <div class="cert-card">
+            <div class="cert-issuer">● SAP GLOBAL CERTIFICATION</div>
             <h3>SAP Certified – Back-End Developer – ABAP Cloud</h3>
             <p>Enterprise cloud-native development using ABAP RESTful Application Programming Model (RAP) and SAP S/4HANA.</p>
             <div class="cert-meta">ISSUED: AUG 2026 // VALID THROUGH: AUG 2027</div>
           </div>
 
-          <div class="cert-card diamond-facet-card">
-            <div class="cert-issuer">◆ ORACLE CLOUD INFRASTRUCTURE</div>
+          <div class="cert-card">
+            <div class="cert-issuer">● ORACLE CLOUD INFRASTRUCTURE</div>
             <h3>OCI 2025 Generative AI Professional (1Z0-1127-25)</h3>
             <p>LLM architecture, RAG pipelines, semantic search, and enterprise OCI Generative AI deployment.</p>
             <div class="cert-meta">ISSUED: JULY 2025 // CERTIFIED PROFESSIONAL</div>
           </div>
 
-          <div class="cert-card diamond-facet-card">
-            <div class="cert-issuer">◆ ORACLE DATABASE</div>
+          <div class="cert-card">
+            <div class="cert-issuer">● ORACLE DATABASE</div>
             <h3>MySQL 8.0 Database Developer (1Z0-909)</h3>
             <p>High-throughput relational schema architecture, query optimization, stored routines, and transaction concurrency.</p>
             <div class="cert-meta">ISSUED: JULY 2025 // CERTIFIED DEVELOPER</div>
           </div>
 
-          <div class="cert-card diamond-facet-card">
-            <div class="cert-issuer">◆ SWAYAM — NPTEL</div>
+          <div class="cert-card">
+            <div class="cert-issuer">● SWAYAM — NPTEL</div>
             <h3>Machine Learning &amp; Internet of Things</h3>
             <p>Completed rigorous proctored national certifications covering statistical learning models and embedded IoT architectures.</p>
             <div class="cert-meta">PROCTORED NATIONAL CERTIFICATION // VERIFIED</div>
@@ -359,9 +348,9 @@
       </div>
     </section>
 
-    <!-- SECTION 5: COMPLETE ACADEMIC & PERSONAL BIO-DATA DOSSIER (DIAMOND ROTATING CONTAINER) -->
-    <section id="dossier" class="section diamond-scroll-section">
-      <div class="diamond-prism-shell">
+    <!-- SECTION 5: COMPLETE ACADEMIC & PERSONAL BIO-DATA DOSSIER -->
+    <section id="dossier" class="section reveal-card">
+      <div class="capsule-shell">
         <div class="section-header">
           <span class="section-tag">// 05. VERIFIED ACADEMIC &amp; PERSONAL RECORD</span>
           <h2 class="section-title">OFFICIAL BIO-DATA &amp; ACADEMIC DOSSIER</h2>
@@ -422,7 +411,7 @@
             </div>
           </div>
 
-          <!-- Tab 2: Education Timeline (No percentages) -->
+          <!-- Tab 2: Education Timeline -->
           <div class="d-panel" id="tab-education">
             <div class="edu-timeline">
               <div class="edu-node">
@@ -497,15 +486,15 @@
             <div class="data-grid">
               <div class="data-item">
                 <span class="d-key">FATHER'S NAME</span>
-                <span class="d-val">CHANDRA SRINIVASU </span>
+                <span class="d-val">CHANDRA SRINIVASU (Business)</span>
               </div>
               <div class="data-item">
                 <span class="d-key">FATHER'S CONTACT</span>
-                <span class="d-val mono">+91 8121880060</span>
+                <span class="d-val mono">+91 9963248300</span>
               </div>
               <div class="data-item">
                 <span class="d-key">MOTHER'S NAME</span>
-                <span class="d-val">CHANDRA SRILAKSHMI </span>
+                <span class="d-val">CHANDRA SRILAKSHMI (Homemaker)</span>
               </div>
               <div class="data-item">
                 <span class="d-key">GENDER &amp; NATIONALITY</span>

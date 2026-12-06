@@ -1,11 +1,12 @@
-// CTS-OS v2027.8 Full-Page Diamond Spatial Scroll & Kinetic Engine
+// CTS-OS v2027.9 Zero-Lag Mobile-Turbo & Cyber-Capsule Portfolio Engine
+
+const isMobile = window.matchMedia("(max-width: 768px)").matches || "ontouchstart" in window;
 
 document.addEventListener("DOMContentLoaded", () => {
   initBootSequence();
-  initNeuralCanvas();
-  initCustomCursor();
-  initHoloCard();
-  initFullPageDiamondScroll();
+  initLightStarfieldCanvas();
+  initDesktopCursor();
+  initSmoothScrollReveal();
   initMagneticButtons();
   initSkillsMatrix();
   initProjectModals();
@@ -14,18 +15,17 @@ document.addEventListener("DOMContentLoaded", () => {
   initInteractiveCLI();
 });
 
-/* 1. Boot Sequence */
+/* 1. Fast Boot Sequence */
 function initBootSequence() {
   const bootScreen = document.getElementById("boot-screen");
   const bootLog = document.getElementById("boot-log");
   const bootBar = document.getElementById("boot-bar");
 
   const lines = [
-    "[OK] Mounting CTS-OS Diamond Spatial Engine v2027.8...",
-    "[OK] Calibrating Full-Page Diamond Prism Rotation...",
+    "[OK] Mounting CTS-OS 60FPS Mobile-Turbo Engine...",
+    "[OK] Switching Geometry to Cyber-Capsule Architecture...",
     "[OK] Linking Direct WhatsApp & Instagram Channels...",
-    "[OK] Verifying SAP ABAP Cloud & OCI GenAI Credentials...",
-    "[READY] Spatial Diamond Interface Online."
+    "[READY] Smooth Spatial Interface Online."
   ];
 
   let idx = 0;
@@ -40,211 +40,148 @@ function initBootSequence() {
       clearInterval(interval);
       setTimeout(() => {
         bootScreen.classList.add("hidden");
-      }, 360);
+      }, 240);
     }
-  }, 180);
+  }, 130);
 }
 
-/* 2. Interactive 3D Neural Diamond Lattice Canvas */
-function initNeuralCanvas() {
+/* 2. Zero-Lag GPU-Light Starfield Canvas (No O(n^2) mobile lag!) */
+function initLightStarfieldCanvas() {
   const canvas = document.getElementById("neural-canvas");
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: true });
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const mouse = { x: width / 2, y: height / 2 };
-  window.addEventListener("mousemove", (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
-
+  let resizeTimer;
   window.addEventListener("resize", () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }, 150);
   });
 
-  const nodeCount = Math.min(80, Math.floor((width * height) / 16500));
-  const nodes = Array.from({ length: nodeCount }, () => ({
+  // Fewer nodes on mobile for locked 60fps scrolling
+  const count = isMobile ? 28 : 55;
+  const stars = Array.from({ length: count }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    vx: (Math.random() - 0.5) * 0.6,
-    vy: (Math.random() - 0.5) * 0.6,
-    r: Math.random() * 2.5 + 1.5
+    vx: (Math.random() - 0.5) * 0.35,
+    vy: (Math.random() - 0.5) * 0.35,
+    r: Math.random() * 1.8 + 0.8
   }));
 
-  function drawDiamond(x, y, size) {
-    ctx.beginPath();
-    ctx.moveTo(x, y - size);
-    ctx.lineTo(x + size, y);
-    ctx.lineTo(x, y + size);
-    ctx.lineTo(x - size, y);
-    ctx.closePath();
-  }
+  let accent = "#00f5d4";
+  const updateAccent = () => {
+    accent = getComputedStyle(document.body).getPropertyValue("--accent-1").trim() || "#00f5d4";
+  };
+  updateAccent();
+  document.getElementById("theme-toggle")?.addEventListener("click", () => setTimeout(updateAccent, 20));
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    const accent = getComputedStyle(document.body).getPropertyValue("--accent-1").trim() || "#00f5d4";
+    ctx.fillStyle = accent;
 
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      a.x += a.vx;
-      a.y += a.vy;
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.x += s.vx;
+      s.y += s.vy;
 
-      if (a.x < 0 || a.x > width) a.vx *= -1;
-      if (a.y < 0 || a.y > height) a.vy *= -1;
+      if (s.x < 0) s.x = width;
+      else if (s.x > width) s.x = 0;
+      if (s.y < 0) s.y = height;
+      else if (s.y > height) s.y = 0;
 
-      drawDiamond(a.x, a.y, a.r);
-      ctx.fillStyle = accent;
-      ctx.globalAlpha = 0.55;
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
+    }
 
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < 140) {
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = accent;
-          ctx.globalAlpha = (1 - dist / 140) * 0.18;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+    // Light constellation lines only on desktop
+    if (!isMobile) {
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+          const dx = stars[i].x - stars[j].x;
+          const dy = stars[i].y - stars[j].y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 15000) {
+            ctx.globalAlpha = (1 - distSq / 15000) * 0.14;
+            ctx.beginPath();
+            ctx.moveTo(stars[i].x, stars[i].y);
+            ctx.lineTo(stars[j].x, stars[j].y);
+            ctx.stroke();
+          }
         }
       }
-
-      const mouseDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (mouseDist < 185) {
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.strokeStyle = accent;
-        ctx.globalAlpha = (1 - mouseDist / 185) * 0.4;
-        ctx.stroke();
-      }
     }
+
     requestAnimationFrame(draw);
   }
-  draw();
+  requestAnimationFrame(draw);
 }
 
-/* 3. Custom Diamond Cursor & Ambient Spotlight */
-function initCustomCursor() {
+/* 3. Desktop-Only Cursor & Spotlight */
+function initDesktopCursor() {
+  if (isMobile) return;
   const dot = document.getElementById("cursor-dot");
   const ring = document.getElementById("cursor-ring");
   const spotlight = document.getElementById("spotlight-glow");
   if (!dot || !ring) return;
 
-  window.addEventListener("mousemove", (e) => {
-    dot.style.left = `${e.clientX}px`;
-    dot.style.top = `${e.clientY}px`;
-    ring.style.left = `${e.clientX}px`;
-    ring.style.top = `${e.clientY}px`;
-    if (spotlight) {
-      spotlight.style.left = `${e.clientX}px`;
-      spotlight.style.top = `${e.clientY}px`;
-    }
-  });
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      dot.style.left = `${e.clientX}px`;
+      dot.style.top = `${e.clientY}px`;
+      ring.style.left = `${e.clientX}px`;
+      ring.style.top = `${e.clientY}px`;
+      if (spotlight) {
+        spotlight.style.left = `${e.clientX}px`;
+        spotlight.style.top = `${e.clientY}px`;
+      }
+    },
+    { passive: true }
+  );
 }
 
-/* 4. 3D Holographic Card Hover Tilt */
-function initHoloCard() {
-  const wrapper = document.getElementById("holo-card");
-  const card = wrapper?.querySelector(".holo-card");
-  if (!wrapper || !card) return;
+/* 4. Zero-Lag IntersectionObserver Scroll Reveal (No continuous scroll listener jank!) */
+function initSmoothScrollReveal() {
+  const sections = document.querySelectorAll(".reveal-card");
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+  );
 
-  wrapper.addEventListener("mousemove", (e) => {
-    const rect = wrapper.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 22}deg)`;
-  });
-
-  wrapper.addEventListener("mouseleave", () => {
-    card.style.transform = "rotateY(0deg) rotateX(0deg)";
-  });
+  sections.forEach((sec) => observer.observe(sec));
 }
 
-/* 5. FULL-PAGE DIAMOND SCROLL ROTATION ENGINE */
-function initFullPageDiamondScroll() {
-  const vortexOuter = document.getElementById("vortex-outer");
-  const vortexMid = document.getElementById("vortex-mid");
-  const vortexInner = document.getElementById("vortex-inner");
-  const scrollCube = document.getElementById("scroll-cube");
-  const ribbon = document.getElementById("kinetic-ribbon");
-  const diamondSections = document.querySelectorAll(".diamond-scroll-section");
-  const facetCards = document.querySelectorAll(".diamond-facet-card");
-
-  function updateDiamondScroll() {
-    const scrollY = window.scrollY;
-    const vh = window.innerHeight;
-
-    // 1. Rotate Full-Viewport Background Diamond Vortex on Scroll
-    if (vortexOuter && vortexMid && vortexInner) {
-      vortexOuter.style.transform = `rotate(${45 + scrollY * 0.14}deg) scale(${1 + Math.sin(scrollY * 0.002) * 0.08})`;
-      vortexMid.style.transform = `rotate(${45 - scrollY * 0.24}deg) scale(${1 + Math.cos(scrollY * 0.002) * 0.08})`;
-      vortexInner.style.transform = `rotate(${45 + scrollY * 0.36}deg)`;
-    }
-
-    // 2. Rotate Hero 3D Diamond Crystal Core
-    if (scrollCube) {
-      scrollCube.style.transform = `rotateX(${-22 + scrollY * 0.35}deg) rotateY(${32 + scrollY * 0.55}deg) rotateZ(${45 + scrollY * 0.25}deg)`;
-    }
-
-    // 3. Scroll-Driven Kinetic Ribbon
-    if (ribbon) {
-      ribbon.style.transform = `translateX(${-(scrollY * 0.35) % 900}px)`;
-    }
-
-    // 4. FULL PAGE DIAMOND ROTATION: Every section rotates in 3D diamond space as you scroll!
-    diamondSections.forEach((sec, idx) => {
-      const rect = sec.getBoundingClientRect();
-      const secCenter = rect.top + rect.height / 2;
-      const offset = (secCenter - vh / 2) / vh; // -1 (above viewport) to +1 (below viewport)
-      const clamped = Math.max(-1.2, Math.min(1.2, offset));
-      const direction = idx % 2 === 0 ? 1 : -1;
-
-      // Dynamic diamond twist: rotateZ + rotateX + rotateY + subtle scale prism effect
-      const rotZ = clamped * 8.5 * direction;
-      const rotX = clamped * 12;
-      const rotY = clamped * -10 * direction;
-      const scale = 1 - Math.min(0.08, Math.abs(clamped) * 0.06);
-      const opacity = 1 - Math.min(0.45, Math.max(0, (Math.abs(clamped) - 0.55) * 0.7));
-
-      sec.style.transform = `perspective(1600px) rotateZ(${rotZ}deg) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
-      sec.style.opacity = opacity;
-    });
-
-    // 5. Individual Diamond Facet Cards counter-tilt inside sections
-    facetCards.forEach((card, i) => {
-      const rect = card.getBoundingClientRect();
-      const offset = (rect.top + rect.height / 2 - vh / 2) / vh;
-      const clamped = Math.max(-1, Math.min(1, offset));
-      const dir = i % 2 === 0 ? -1 : 1;
-      card.style.transform = `rotateZ(${clamped * 3.5 * dir}deg) rotateY(${clamped * 6 * dir}deg)`;
-    });
-  }
-
-  window.addEventListener("scroll", updateDiamondScroll, { passive: true });
-  window.addEventListener("resize", updateDiamondScroll);
-  updateDiamondScroll();
-}
-
-/* 6. Magnetic CTA Buttons */
+/* 5. Desktop Magnetic Buttons */
 function initMagneticButtons() {
+  if (isMobile) return;
   document.querySelectorAll(".magnetic").forEach((btn) => {
     btn.addEventListener("mousemove", (e) => {
       const rect = btn.getBoundingClientRect();
-      const dx = (e.clientX - rect.left - rect.width / 2) * 0.22;
-      const dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      const dx = (e.clientX - rect.left - rect.width / 2) * 0.2;
+      const dy = (e.clientY - rect.top - rect.height / 2) * 0.2;
+      btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
     });
     btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "translate(0px, 0px)";
+      btn.style.transform = "translate3d(0, 0, 0)";
     });
   });
 }
 
-/* 7. Interactive Skills Matrix (Diamond Tier Crystals — Zero Percentages) */
+/* 6. Interactive Skills Matrix (Circular Glowing Orbs) */
 const SKILLS_DATA = [
   { name: "Python & PyTorch", cat: "ai", tier: "ARCHITECT", pips: 5 },
   { name: "Amazon Bedrock & GraphRAG", cat: "ai", tier: "SPECIALIST", pips: 5 },
@@ -269,7 +206,7 @@ function initSkillsMatrix() {
     const filtered = filter === "all" ? SKILLS_DATA : SKILLS_DATA.filter((s) => s.cat === filter);
     filtered.forEach((skill) => {
       const pipsHtml = Array.from({ length: 5 }, (_, idx) =>
-        `<span class="crystal-pip ${idx < skill.pips ? "" : "dim"}"></span>`
+        `<span class="orb-pip ${idx < skill.pips ? "" : "dim"}"></span>`
       ).join("");
 
       const div = document.createElement("div");
@@ -279,7 +216,7 @@ function initSkillsMatrix() {
           <span>${skill.name}</span>
           <span class="skill-tier">${skill.tier}</span>
         </div>
-        <div class="crystal-dots">${pipsHtml}</div>
+        <div class="orb-dots">${pipsHtml}</div>
       `;
       grid.appendChild(div);
     });
@@ -296,7 +233,7 @@ function initSkillsMatrix() {
   render("all");
 }
 
-/* 8. Project Blueprint Modals */
+/* 7. Project Blueprint Modals */
 const PROJECT_BLUEPRINTS = {
   nexus: {
     tag: "UIPATH AGENTHACK GLOBAL // AI DECISION TWIN",
@@ -306,9 +243,9 @@ const PROJECT_BLUEPRINTS = {
                                                               |
 [Executive Simulation UI] <--- [Scenario Risk Engine] <--- [Amazon Bedrock LLMs]`,
     highlights: [
-      "◆ Multi-agent reasoning loops orchestrated via LangGraph state machines.",
-      "◆ Grounded enterprise retrieval using GraphRAG to eliminate hallucinated dependencies.",
-      "◆ Powered by Amazon Bedrock foundation models for real-time what-if scenario synthesis."
+      "● Multi-agent reasoning loops orchestrated via LangGraph state machines.",
+      "● Grounded enterprise retrieval using GraphRAG to eliminate hallucinated dependencies.",
+      "● Powered by Amazon Bedrock foundation models for real-time what-if scenario synthesis."
     ]
   },
   vyoma: {
@@ -319,8 +256,8 @@ const PROJECT_BLUEPRINTS = {
                                                                  |
 [Actionable Geospatial Insights] <--- [Anomaly & Trend Synthesis]`,
     highlights: [
-      "◆ Modular orchestration pipeline tailored for large-scale Earth observation datasets.",
-      "◆ Authored technical proposal and system architecture for Bharatiya Antariksh Hackathon 2026."
+      "● Modular orchestration pipeline tailored for large-scale Earth observation datasets.",
+      "● Authored technical proposal and system architecture for Bharatiya Antariksh Hackathon 2026."
     ]
   },
   cropdoctor: {
@@ -331,8 +268,8 @@ const PROJECT_BLUEPRINTS = {
                                                                        |
 [Next.js Farmer Dashboard] <--- [Multi-Agent Advisory Synthesis] <-------+`,
     highlights: [
-      "◆ Fuses domain-specific crop physics with machine learning for reliable yield & disease diagnostics.",
-      "◆ Built with Next.js and multi-agent advisory workflows for Code for Communities."
+      "● Fuses domain-specific crop physics with machine learning for reliable yield & disease diagnostics.",
+      "● Built with Next.js and multi-agent advisory workflows for Code for Communities."
     ]
   },
   vision: {
@@ -343,8 +280,8 @@ const PROJECT_BLUEPRINTS = {
                                                                |
 [Concentration & Attendance Analytics] <--- [Tesseract OCR & Attention Scoring]`,
     highlights: [
-      "◆ High-speed face detection via BlazeFace CNN paired with temporal identity fusion.",
-      "◆ Integrated Tesseract OCR and engagement analytics submitted to OTCON 2026."
+      "● High-speed face detection via BlazeFace CNN paired with temporal identity fusion.",
+      "● Integrated Tesseract OCR and engagement analytics submitted to OTCON 2026."
     ]
   }
 };
@@ -374,7 +311,7 @@ function initProjectModals() {
   });
 }
 
-/* 9. Bio-Data Dossier Tabs */
+/* 8. Bio-Data Dossier Tabs */
 function initDossierTabs() {
   const tabs = document.querySelectorAll(".d-tab");
   const panels = document.querySelectorAll(".d-panel");
@@ -389,7 +326,7 @@ function initDossierTabs() {
   });
 }
 
-/* 10. Reality Spectrum Theme Switcher */
+/* 9. Color Spectrum Theme Switcher */
 function initThemeSwitcher() {
   const btn = document.getElementById("theme-toggle");
   const label = document.getElementById("theme-label");
@@ -407,7 +344,7 @@ function initThemeSwitcher() {
   });
 }
 
-/* 11. Interactive Neural Terminal (`) */
+/* 10. Interactive Neural Terminal (`) */
 function initInteractiveCLI() {
   const overlay = document.getElementById("cli-overlay");
   const toggleBtn = document.getElementById("terminal-toggle");
@@ -421,7 +358,7 @@ function initInteractiveCLI() {
     overlay.classList.add("open");
     input.focus();
     if (!output.innerHTML) {
-      printLine("CTS-OS Diamond Shell initialized. Type 'help' to inspect available commands.");
+      printLine("CTS-OS Capsule Shell initialized. Type 'help' to inspect available commands.");
     }
   }
 
